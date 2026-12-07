@@ -1,933 +1,2124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Regional Directorate of Health Services – Polonnaruwa</title>
-    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        display: ['Plus Jakarta Sans', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            DEFAULT: '#0B2D5B',
-                            light: '#16427E',
-                            dark: '#061B38',
-                        },
-                        ochre: {
-                            DEFAULT: '#D4A024',
-                            light: '#E6BD57',
-                            dark: '#AA7D13',
-                            soft: '#FDF8EC',
-                        },
-                        skybrand: {
-                            DEFAULT: '#9BBBE3',
-                            soft: '#EFF5FC',
-                        },
-                        sage: {
-                            DEFAULT: '#98C379',
-                            soft: '#F2F9ED',
-                        }
-                    },
-                    boxShadow: {
-                        'soft': '0 10px 28px -6px rgba(11, 45, 91, 0.08)',
-                        'card': '0 4px 16px -3px rgba(11, 45, 91, 0.06)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        /* Smooth panel transition */
-        @keyframes panelReveal {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regional Directorate of Health Services – Polonnaruwa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B2D5B;
+      --navy-dark: #071E3E;
+      --navy-mid: #164480;
+      --gold: #D4A024;
+      --gold-light: #E8BA46;
+      --gold-soft: #FDF8EB;
+      --sky: #8FB4DF;
+      --sky-soft: #EEF4FB;
+      --sage: #92BD75;
+      --sage-soft: #F1F8EC;
+      --bg: #F6F8FB;
+      --surface: #FFFFFF;
+      --text: #162232;
+      --text-muted: #52637A;
+      --border: #DCE4EE;
+      --shadow-sm: 0 2px 8px rgba(11, 45, 91, 0.05);
+      --shadow-md: 0 8px 24px rgba(11, 45, 91, 0.08);
+      --shadow-lg: 0 16px 40px rgba(11, 45, 91, 0.12);
+      --radius: 14px;
+      --transition: 0.22s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
 
-        .tab-panel {
-            animation: panelReveal 0.24s ease-out forwards;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        /* Explicit visibility fallback independent of external utilities */
-        .tab-panel.hidden {
-            display: none !important;
-        }
+    html {
+      scroll-behavior: smooth;
+    }
 
-        .tab-panel:not(.hidden) {
-            display: block;
-        }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-        /* Bounded Emblem Dimensions Across Header, Home Card, and Footer */
-        .logo-header {
-            height: 42px;
-            width: auto;
-            max-width: 60px;
-            max-height: 42px;
-            display: block;
-        }
+    /* Top Institutional Strip */
+    .top-strip {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.88);
+      font-size: 0.8rem;
+      padding: 7px 0;
+      border-bottom: 2px solid var(--gold);
+    }
 
-        .logo-home {
-            width: 220px;
-            height: 165px;
-            max-width: 220px;
-            max-height: 165px;
-            display: block;
-            margin: 0 auto;
-        }
+    .container {
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
 
-        .logo-footer {
-            height: 36px;
-            width: auto;
-            max-width: 50px;
-            max-height: 36px;
-            display: block;
-        }
+    .top-strip-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
 
-        /* Active top-level tab styling */
-        .top-tab-btn.is-active {
-            background-color: #0B2D5B !important;
-            color: #FFFFFF !important;
-        }
-    </style>
+    .top-strip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .dot-gold {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      display: inline-block;
+    }
+
+    /* Header & Tab Navigation */
+    header.site-header {
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 18px;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .brand-title-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      color: var(--navy);
+      line-height: 1.2;
+    }
+
+    .brand-subtitle {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .brand-tagline {
+      font-size: 0.76rem;
+      font-style: italic;
+      color: var(--text-muted);
+    }
+
+    /* Desktop Tabs */
+    .tab-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #EEF2F7;
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 9px 15px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: var(--transition);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .tab-btn:hover {
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(11, 45, 91, 0.22);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--gold);
+      color: var(--navy-dark);
+    }
+
+    .tab-count {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(11, 45, 91, 0.1);
+      color: var(--navy);
+    }
+
+    /* Mobile Scrollable Tab Strip */
+    .mobile-tab-bar {
+      display: none;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 0 16px 10px;
+      gap: 6px;
+      border-top: 1px solid #EDF1F6;
+      padding-top: 10px;
+    }
+
+    .mobile-tab-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    /* Main Content Container */
+    main.tab-workspace {
+      flex: 1;
+      padding: 32px 0 56px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeTab 0.28s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeTab {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Banner on Home Tab */
+    .hero-card {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 58%, var(--navy-mid) 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 38px 36px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(212, 160, 36, 0.35);
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 160, 36, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 160, 36, 0.18);
+      border: 1px solid rgba(212, 160, 36, 0.45);
+      color: #F9DC8A;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      color: var(--gold-light);
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.88);
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 11px 18px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy-dark);
+      box-shadow: 0 4px 14px rgba(212, 160, 36, 0.35);
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn-navy:hover {
+      background: var(--navy-mid);
+    }
+
+    .btn-soft {
+      background: var(--sky-soft);
+      color: var(--navy);
+      border: 1px solid #C8D9EE;
+    }
+
+    .btn-soft:hover {
+      background: #DFECFA;
+    }
+
+    .hero-emblem-box {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 2px solid var(--gold);
+    }
+
+    .hero-emblem-caption {
+      margin-top: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .hero-emblem-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--navy);
+    }
+
+    .stat-card:nth-child(2)::before {
+      background: var(--gold);
+    }
+
+    .stat-card:nth-child(3)::before {
+      background: var(--sage);
+    }
+
+    .stat-card:nth-child(4)::before {
+      background: var(--sky);
+    }
+
+    .stat-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: #B8C9DF;
+    }
+
+    .stat-number {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 6px;
+    }
+
+    .stat-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      margin-bottom: 24px;
+    }
+
+    .section-kicker {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #A87B0C;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+      margin-top: 6px;
+      max-width: 760px;
+    }
+
+    /* Home Overview Cards */
+    .home-two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      margin-top: 28px;
+    }
+
+    .panel-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quick-jump-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quick-jump-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid #E3EAF2;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    .quick-jump-item:hover {
+      background: var(--sky-soft);
+      border-color: var(--sky);
+    }
+
+    .quick-jump-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: block;
+    }
+
+    .quick-jump-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Vision & Mission Tab */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .vm-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .vm-card.vision-card {
+      border-top: 5px solid var(--navy);
+    }
+
+    .vm-card.mission-card {
+      border-top: 5px solid var(--gold);
+    }
+
+    .vm-tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .vision-card .vm-tag {
+      background: var(--sky-soft);
+      color: var(--navy);
+    }
+
+    .mission-card .vm-tag {
+      background: var(--gold-soft);
+      color: #966B07;
+    }
+
+    .vm-text {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    .philosophy-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, #153E75 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 28px;
+      border-left: 6px solid var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .philosophy-quote {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(1.08rem, 2vw, 1.32rem);
+      font-style: italic;
+      line-height: 1.6;
+      color: #FFFDF7;
+      margin-bottom: 10px;
+    }
+
+    .philosophy-caption {
+      font-size: 0.85rem;
+      color: #E7C875;
+      font-weight: 600;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: var(--transition);
+    }
+
+    .pillar-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .pillar-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: var(--gold-light);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pillar-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .pillar-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Controls Bar (Search + Filter Pills) */
+    .controls-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 38px;
+      border: 1px solid #C8D4E3;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: var(--transition);
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(11, 45, 91, 0.1);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      appearance: none;
+      border: 1px solid #CBD6E4;
+      background: var(--bg);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--navy);
+      color: var(--navy);
+    }
+
+    .filter-pill.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Units Grid */
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 16px;
+    }
+
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: var(--transition);
+    }
+
+    .unit-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: #B4C6DE;
+    }
+
+    .unit-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .badge-clinical {
+      background: var(--sky-soft);
+      color: var(--navy);
+    }
+
+    .badge-quality {
+      background: var(--sage-soft);
+      color: #2E5A16;
+    }
+
+    .badge-admin {
+      background: var(--gold-soft);
+      color: #8C6406;
+    }
+
+    .unit-name {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .unit-desc {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .unit-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid #EEF2F7;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .unit-inquire-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid #C6D3E3;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .unit-inquire-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Health Directory Table */
+    .table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .table-meta-bar {
+      padding: 12px 18px;
+      background: #F9FBFD;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.directory-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.directory-table th {
+      background: var(--navy);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 12px 16px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    table.directory-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #EDF2F7;
+      vertical-align: middle;
+    }
+
+    table.directory-table tbody tr:hover {
+      background: #F7FAFF;
+    }
+
+    .cat-pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--sky-soft);
+      color: var(--navy);
+    }
+
+    .cat-pill.cat-bh {
+      background: #E4EEF9;
+      color: var(--navy-dark);
+    }
+
+    .cat-pill.cat-dh {
+      background: var(--gold-soft);
+      color: #8A6205;
+    }
+
+    .cat-pill.cat-pmcu {
+      background: var(--sage-soft);
+      color: #2D5915;
+    }
+
+    .cat-pill.cat-moh {
+      background: #F3EEFC;
+      color: #4A2B8A;
+    }
+
+    .status-verified {
+      color: #1E6B34;
+      font-weight: 600;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-unverified {
+      color: #8A5A00;
+      background: #FFF8E6;
+      border: 1px solid #F3DC9E;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .action-mini-group {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      appearance: none;
+      border: 1px solid #CBD6E4;
+      background: #FFFFFF;
+      color: var(--navy);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .mini-btn:hover {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Contact Us Tab (Sole Location for Dr. S. Rajhkumar & Contact Details) */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.15fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .director-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      border-top: 5px solid var(--gold);
+    }
+
+    .director-role-badge {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: #8E6506;
+      border: 1px solid rgba(212, 160, 36, 0.45);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .director-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .director-designation {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #EDF2F7;
+    }
+
+    .contact-detail-list {
+      display: grid;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .contact-detail-row {
+      background: var(--bg);
+      border: 1px solid #E4EBF3;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .contact-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .contact-value {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--navy);
+      text-decoration: none;
+      word-break: break-word;
+    }
+
+    .contact-value:hover {
+      text-decoration: underline;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label.field-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #C8D4E3;
+      border-radius: 9px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--text);
+      background: #FAFBFD;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--navy);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(11, 45, 91, 0.1);
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .form-feedback.show {
+      display: block;
+      background: var(--sage-soft);
+      border: 1px solid #B7DA9D;
+      color: #21460E;
+    }
+
+    /* Footer */
+    footer.site-footer {
+      background: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 24px 0;
+      border-top: 3px solid var(--gold);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-link-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      color: #F4D37E;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .footer-link-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: var(--navy-dark);
+      color: #FFFFFF;
+      border-left: 4px solid var(--gold);
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: var(--transition);
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .hero-grid,
+      .home-two-col,
+      .contact-grid,
+      .vm-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tab-nav.desktop-only {
+        display: none;
+      }
+
+      .mobile-tab-bar {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero-card {
+        padding: 26px 20px;
+      }
+
+      .stats-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-title {
+        font-size: 0.94rem;
+      }
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<body>
+  <!-- Top Institutional Strip -->
+  <div class="top-strip">
+    <div class="container top-strip-inner">
+      <span class="top-strip-badge">
+        <span class="dot-gold"></span>
+        Polonnaruwa District &bull; North Central Province, Sri Lanka
+      </span>
+      <span>Healthy People, Prosperous Polonnaruwa</span>
+    </div>
+  </div>
 
-    <!-- Toast Notification Banner (No alert() or confirm()) -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none" aria-live="polite"></div>
+  <!-- Header with Tab Navigation -->
+  <header class="site-header">
+    <div class="container header-main">
+      <a class="brand-lockup" href="#home" data-tab-target="home" aria-label="Regional Directorate of Health Services – Polonnaruwa Home">
+        <!-- Custom SVG Emblem preserving exact palette (#0B2D5B, #D4A024, #8FB4DF, #92BD75) -->
+        <svg width="56" height="56" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polonnaruwa District Health Services Emblem">
+          <defs>
+            <linearGradient id="goldGrad" x1="25" y1="15" x2="195" y2="180" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#E5B63B" />
+              <stop offset="55%" stop-color="#D4A024" />
+              <stop offset="100%" stop-color="#B88412" />
+            </linearGradient>
+            <linearGradient id="navyGrad" x1="75" y1="62" x2="145" y2="142" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#174682" />
+              <stop offset="100%" stop-color="#0B2D5B" />
+            </linearGradient>
+          </defs>
 
-    <!-- Top Official Header Bar -->
-    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 py-2.5 min-h-[68px]">
-                <!-- Brand Title & Bounded Header Emblem (No links) -->
-                <div class="flex items-center gap-3 min-w-0">
-                    <div id="logo-slot-header" class="flex-shrink-0 rounded-xl bg-white border border-slate-200 px-2 py-1 overflow-hidden"></div>
-                    <div class="min-w-0">
-                        <div class="font-display font-extrabold text-navy text-xs sm:text-sm lg:text-base tracking-tight leading-snug truncate">
-                            Regional Directorate of Health Services – Polonnaruwa
-                        </div>
-                        <div class="text-[11px] sm:text-xs font-medium text-slate-500 leading-tight truncate">
-                            Ministry of Health &bull; North Central Province &bull; Sri Lanka
-                        </div>
-                    </div>
-                </div>
+          <!-- Subtle Polonnaruwa Vatadage & Stupa Heritage Linework -->
+          <g stroke="#8FB4DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.65">
+            <path d="M56 122 V88 C56 76 164 76 164 88 V122" />
+            <path d="M68 122 V92 M82 122 V88 M96 122 V85 M124 122 V85 M138 122 V88 M152 122 V92" />
+            <rect x="64" y="122" width="92" height="12" rx="2" fill="#EEF4FB" stroke="#8FB4DF" stroke-width="1.8" />
+          </g>
+          <g stroke="#D4A024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.72">
+            <path d="M110 30 L114 46 L110 52 L106 46 Z" fill="#FDF8EB" />
+            <path d="M96 86 C96 64 124 64 124 86 L132 104 H88 Z" fill="#FDF8EB" />
+          </g>
 
-                <!-- 5 Top-Level Tabs Only (No Sub-Tabs) -->
-                <nav class="flex items-center gap-1 sm:gap-1.5 bg-slate-100 p-1 rounded-2xl border border-slate-200/80 overflow-x-auto max-w-full" role="tablist" aria-label="Primary Navigation">
-                    <button type="button" role="tab" data-tab="home" onclick="switchTab('home')" class="top-tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition-colors whitespace-nowrap">
-                        Home
-                    </button>
-                    <button type="button" role="tab" data-tab="vision-values" onclick="switchTab('vision-values')" class="top-tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition-colors whitespace-nowrap">
-                        Vision &amp; Values
-                    </button>
-                    <button type="button" role="tab" data-tab="units" onclick="switchTab('units')" class="top-tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition-colors whitespace-nowrap">
-                        Units &amp; Branches
-                    </button>
-                    <button type="button" role="tab" data-tab="directory" onclick="switchTab('directory')" class="top-tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition-colors whitespace-nowrap">
-                        Health Directory
-                    </button>
-                    <button type="button" role="tab" data-tab="contact" onclick="switchTab('contact')" class="top-tab-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-navy transition-colors whitespace-nowrap">
-                        Contact Us
-                    </button>
-                </nav>
-            </div>
+          <!-- Left Sky-Blue Botanical Leaf -->
+          <path d="M44 124 C22 124 10 108 12 94 C26 92 44 102 48 122 Z" fill="#8FB4DF" />
+          <path d="M15 96 L46 122 M26 105 L24 96 M35 113 L35 103" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- Right Sage-Green Leaf Sprig -->
+          <g fill="#92BD75">
+            <path d="M172 132 C176 112 184 82 194 60" stroke="#92BD75" stroke-width="2.6" fill="none" stroke-linecap="round" />
+            <ellipse cx="188" cy="70" rx="9" ry="4.5" transform="rotate(-38 188 70)" />
+            <ellipse cx="176" cy="84" rx="9.5" ry="4.5" transform="rotate(-155 176 84)" />
+            <ellipse cx="186" cy="96" rx="9.5" ry="4.5" transform="rotate(-28 186 96)" />
+            <ellipse cx="174" cy="110" rx="9" ry="4.5" transform="rotate(-150 174 110)" />
+            <ellipse cx="183" cy="122" rx="8.5" ry="4" transform="rotate(-22 183 122)" />
+          </g>
+
+          <!-- Golden Heart Arch -->
+          <path d="M110 58 C92 32 46 36 42 78 C39 108 62 128 84 142 C68 122 57 104 59 82 C62 55 92 53 110 74 C128 53 158 55 161 82 C163 104 152 122 136 142 C158 128 181 108 178 78 C174 36 128 32 110 58 Z" fill="url(#goldGrad)" />
+
+          <!-- Two Joyful Figures in Deep Navy -->
+          <g fill="url(#navyGrad)">
+            <circle cx="93" cy="84" r="7.5" />
+            <path d="M77 92 C84 98 94 100 101 94 L103 77 C104 75 106 76 106 78 L105 106 C105 116 101 128 95 137 C94 138 93 137 93 135 L94 118 L83 134 C82 135 80 134 81 132 L89 112 L75 96 C74 94 75 91 77 92 Z" />
+
+            <circle cx="127" cy="84" r="7.5" />
+            <path d="M143 92 C136 98 126 100 119 94 L117 74 C116 72 114 73 114 75 L115 106 C115 116 119 128 125 137 C126 138 127 137 127 135 L126 118 L137 134 C138 135 140 134 139 132 L131 112 L145 96 C146 94 145 91 143 92 Z" />
+          </g>
+
+          <!-- Caring Gold Hand Supporting the Heart -->
+          <path d="M46 144 C42 140 48 134 54 138 C72 152 96 158 122 152 C136 149 148 143 162 143 C178 143 190 156 196 172 C176 164 156 162 136 168 C114 175 90 174 68 163 C57 158 50 150 46 144 Z" fill="url(#goldGrad)" />
+          <path d="M104 152 C116 153 128 149 139 145 C142 144 144 147 141 149 C130 155 117 158 104 156 C101 155 101 152 104 152 Z" fill="#FFFFFF" />
+        </svg>
+
+        <div class="brand-title-group">
+          <span class="brand-title">Regional Directorate of Health Services</span>
+          <span class="brand-subtitle">Polonnaruwa</span>
+          <span class="brand-tagline">Healthy People, Prosperous Polonnaruwa</span>
         </div>
-    </header>
+      </a>
 
-    <!-- Main Content Viewport -->
-    <main class="flex-1">
+      <!-- Desktop Tab Bar -->
+      <nav class="tab-nav desktop-only" role="tablist" aria-label="Primary Sections">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="home">Home</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="vision-values">Vision &amp; Values</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="units">
+          Units &amp; Branches <span class="tab-count">17</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="directory">
+          Health Directory <span class="tab-count">37</span>
+        </button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact Us</button>
+      </nav>
+    </div>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 1: HOME                                                           -->
-        <!-- ===================================================================== -->
-        <section id="panel-home" data-tab="home" class="tab-panel py-10 sm:py-16 bg-gradient-to-b from-white to-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                    <div class="lg:col-span-7 space-y-5">
-                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ochre-soft border border-ochre/40 text-ochre-dark text-xs font-bold uppercase tracking-wider">
-                            Polonnaruwa District Health Services
-                        </span>
-                        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-navy tracking-tight leading-tight">
-                            Regional Directorate of Health Services – Polonnaruwa
-                        </h1>
-                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-2xl">
-                            Coordinates preventive public health programs, secondary and divisional hospital care, primary medical care units, and specialized branches across Polonnaruwa District.
-                        </p>
+    <!-- Mobile Scrollable Tab Bar -->
+    <nav class="mobile-tab-bar" role="tablist" aria-label="Mobile Sections">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="home">Home</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="vision-values">Vision &amp; Values</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="units">Units (17)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="directory">Directory (37)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="contact">Contact Us</button>
+    </nav>
+  </header>
 
-                        <!-- Static Network Counts (No Cross-Links) -->
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5 pt-2">
-                            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
-                                <div class="font-display font-extrabold text-2xl text-navy">8</div>
-                                <div class="text-xs font-semibold text-slate-600 mt-0.5">MOH Offices</div>
-                            </div>
-                            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
-                                <div class="font-display font-extrabold text-2xl text-navy">11</div>
-                                <div class="text-xs font-semibold text-slate-600 mt-0.5">Hospitals (BH &amp; DH)</div>
-                            </div>
-                            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
-                                <div class="font-display font-extrabold text-2xl text-navy">18</div>
-                                <div class="text-xs font-semibold text-slate-600 mt-0.5">PMCUs</div>
-                            </div>
-                            <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card">
-                                <div class="font-display font-extrabold text-2xl text-navy">17</div>
-                                <div class="text-xs font-semibold text-slate-600 mt-0.5">Units &amp; Branches</div>
-                            </div>
-                        </div>
-                    </div>
+  <!-- Tab Workspace -->
+  <main class="tab-workspace">
+    <div class="container">
 
-                    <!-- Bounded Emblem Card (220px x 165px max) -->
-                    <div class="lg:col-span-5 flex justify-center">
-                        <div class="bg-white rounded-3xl p-6 border border-slate-200 shadow-soft w-full max-w-sm text-center">
-                            <div id="logo-slot-home" class="flex items-center justify-center"></div>
-                            <p class="mt-3 text-xs font-semibold text-slate-500">
-                                Regional Directorate of Health Services – Polonnaruwa
-                            </p>
-                        </div>
-                    </div>
-                </div>
+      <!-- TAB 1: HOME -->
+      <section id="tab-home" class="tab-panel active" role="tabpanel" aria-labelledby="Home">
+        <div class="hero-card">
+          <div class="hero-grid">
+            <div>
+              <div class="hero-eyebrow">
+                <span class="dot-gold"></span>
+                Public Health &amp; Medical Administration
+              </div>
+              <h1 class="hero-title">
+                Regional Directorate of Health Services &ndash; <span>Polonnaruwa</span>
+              </h1>
+              <p class="hero-lead">
+                Coordinating preventive, curative, diagnostic, and public health services across hospitals, Primary Medical Care Units, Medical Officer of Health areas, and specialized district units throughout Polonnaruwa.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-gold" data-tab-target="directory">Explore Health Directory</button>
+                <button class="btn btn-outline-light" data-tab-target="units">View 17 Units &amp; Branches</button>
+                <button class="btn btn-outline-light" data-tab-target="vision-values">Vision &amp; Core Values</button>
+              </div>
             </div>
-        </section>
 
-        <!-- ===================================================================== -->
-        <!-- TAB 2: VISION & VALUES                                                -->
-        <!-- ===================================================================== -->
-        <section id="panel-vision-values" data-tab="vision-values" class="tab-panel hidden py-10 sm:py-16 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
-                <!-- Vision & Mission Cards -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200 shadow-card">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-navy text-white text-xs font-bold uppercase tracking-wider mb-4">
-                            Vision
-                        </span>
-                        <p class="font-display font-bold text-lg sm:text-xl text-navy leading-relaxed">
-                            A HEALTHIER NATION that contributes to its economic, social, mental and spiritual development.
-                        </p>
-                    </div>
-
-                    <div class="bg-slate-50 rounded-3xl p-7 border border-slate-200 shadow-card">
-                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-ochre text-navy text-xs font-bold uppercase tracking-wider mb-4">
-                            Mission
-                        </span>
-                        <p class="font-display font-bold text-lg sm:text-xl text-navy leading-relaxed">
-                            We provide QUALITY &amp; SAFE health services in an EMPATHETIC environment through SUSTAINABLE SYSTEMS
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Institutional Philosophy (No extra description after it) -->
-                <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 border-l-8 border-ochre shadow-card">
-                    <div class="text-xs font-bold uppercase tracking-widest text-ochre-light mb-2">
-                        Institutional Philosophy
-                    </div>
-                    <p class="font-display font-semibold text-base sm:text-lg lg:text-xl text-slate-100 leading-relaxed">
-                        Compassion in service. Excellence in performance. Integrity in action. Innovation in practice. Sustainability in everything.
-                    </p>
-                </div>
-
-                <!-- Five Core Value Pillars -->
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
-                        <span class="w-9 h-9 rounded-xl bg-ochre-soft text-ochre-dark font-display font-extrabold flex items-center justify-center text-sm mb-3">01</span>
-                        <h3 class="font-display font-extrabold text-lg text-navy mb-1.5">Compassion</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Empathy, dignity, respect and equity in every interaction.
-                        </p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
-                        <span class="w-9 h-9 rounded-xl bg-navy/10 text-navy font-display font-extrabold flex items-center justify-center text-sm mb-3">02</span>
-                        <h3 class="font-display font-extrabold text-lg text-navy mb-1.5">Excellence</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Quality, safety, continuous improvement and professional excellence.
-                        </p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
-                        <span class="w-9 h-9 rounded-xl bg-ochre-soft text-ochre-dark font-display font-extrabold flex items-center justify-center text-sm mb-3">03</span>
-                        <h3 class="font-display font-extrabold text-lg text-navy mb-1.5">Integrity</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Honesty, transparency, accountability and responsibility.
-                        </p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card">
-                        <span class="w-9 h-9 rounded-xl bg-skybrand-soft text-navy font-display font-extrabold flex items-center justify-center text-sm mb-3">04</span>
-                        <h3 class="font-display font-extrabold text-lg text-navy mb-1.5">Innovation</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Creativity, digital transformation, productivity and efficiency.
-                        </p>
-                    </div>
-
-                    <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-card md:col-span-2 lg:col-span-2">
-                        <span class="w-9 h-9 rounded-xl bg-sage-soft text-navy font-display font-extrabold flex items-center justify-center text-sm mb-3">05</span>
-                        <h3 class="font-display font-extrabold text-lg text-navy mb-1.5">Sustainability</h3>
-                        <p class="text-sm text-slate-600 leading-relaxed">
-                            Resilience, teamwork, collaboration and responsible resource utilisation.
-                        </p>
-                    </div>
-                </div>
+            <div class="hero-emblem-box">
+              <svg width="168" height="168" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Polonnaruwa District Health Services Emblem Large">
+                <g stroke="#8FB4DF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.7">
+                  <path d="M56 122 V88 C56 76 164 76 164 88 V122" />
+                  <path d="M68 122 V92 M82 122 V88 M96 122 V85 M124 122 V85 M138 122 V88 M152 122 V92" />
+                  <rect x="64" y="122" width="92" height="12" rx="2" fill="#EEF4FB" stroke="#8FB4DF" stroke-width="1.8" />
+                </g>
+                <g stroke="#D4A024" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.78">
+                  <path d="M110 30 L114 46 L110 52 L106 46 Z" fill="#FDF8EB" />
+                  <path d="M96 86 C96 64 124 64 124 86 L132 104 H88 Z" fill="#FDF8EB" />
+                </g>
+                <path d="M44 124 C22 124 10 108 12 94 C26 92 44 102 48 122 Z" fill="#8FB4DF" />
+                <path d="M15 96 L46 122 M26 105 L24 96 M35 113 L35 103" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                <g fill="#92BD75">
+                  <path d="M172 132 C176 112 184 82 194 60" stroke="#92BD75" stroke-width="2.6" fill="none" stroke-linecap="round" />
+                  <ellipse cx="188" cy="70" rx="9" ry="4.5" transform="rotate(-38 188 70)" />
+                  <ellipse cx="176" cy="84" rx="9.5" ry="4.5" transform="rotate(-155 176 84)" />
+                  <ellipse cx="186" cy="96" rx="9.5" ry="4.5" transform="rotate(-28 186 96)" />
+                  <ellipse cx="174" cy="110" rx="9" ry="4.5" transform="rotate(-150 174 110)" />
+                  <ellipse cx="183" cy="122" rx="8.5" ry="4" transform="rotate(-22 183 122)" />
+                </g>
+                <path d="M110 58 C92 32 46 36 42 78 C39 108 62 128 84 142 C68 122 57 104 59 82 C62 55 92 53 110 74 C128 53 158 55 161 82 C163 104 152 122 136 142 C158 128 181 108 178 78 C174 36 128 32 110 58 Z" fill="url(#goldGrad)" />
+                <g fill="url(#navyGrad)">
+                  <circle cx="93" cy="84" r="7.5" />
+                  <path d="M77 92 C84 98 94 100 101 94 L103 77 C104 75 106 76 106 78 L105 106 C105 116 101 128 95 137 C94 138 93 137 93 135 L94 118 L83 134 C82 135 80 134 81 132 L89 112 L75 96 C74 94 75 91 77 92 Z" />
+                  <circle cx="127" cy="84" r="7.5" />
+                  <path d="M143 92 C136 98 126 100 119 94 L117 74 C116 72 114 73 114 75 L115 106 C115 116 119 128 125 137 C126 138 127 137 127 135 L126 118 L137 134 C138 135 140 134 139 132 L131 112 L145 96 C146 94 145 91 143 92 Z" />
+                </g>
+                <path d="M46 144 C42 140 48 134 54 138 C72 152 96 158 122 152 C136 149 148 143 162 143 C178 143 190 156 196 172 C176 164 156 162 136 168 C114 175 90 174 68 163 C57 158 50 150 46 144 Z" fill="url(#goldGrad)" />
+                <path d="M104 152 C116 153 128 149 139 145 C142 144 144 147 141 149 C130 155 117 158 104 156 C101 155 101 152 104 152 Z" fill="#FFFFFF" />
+              </svg>
+              <div class="hero-emblem-caption">Regional Directorate of Health Services &ndash; Polonnaruwa</div>
+              <div class="hero-emblem-sub">Healthy People, Prosperous Polonnaruwa</div>
             </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- TAB 3: UNITS & BRANCHES (SINGLE UNIFIED VIEW, NO SUB-TABS)            -->
-        <!-- ===================================================================== -->
-        <section id="panel-units" data-tab="units" class="tab-panel hidden py-10 sm:py-16 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
-                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy tracking-tight">
-                        Units &amp; Branches
-                    </h2>
-                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                        All 17 units and branches under Regional Directorate of Health Services – Polonnaruwa
-                    </p>
-                </div>
-
-                <!-- Search Bar Only (No Sub-Tabs) -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="relative flex-1 max-w-md">
-                        <input type="text" id="units-filter-input" placeholder="Filter units or branches..." aria-label="Filter units or branches" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-navy">
-                    </div>
-                    <div id="units-status-count" class="text-xs sm:text-sm font-semibold text-slate-600">
-                        Showing all 17 units &amp; branches
-                    </div>
-                </div>
-
-                <!-- Single Unified Grid of All 17 Units/Branches (No Cross-Link Buttons) -->
-                <div id="units-list-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-
-                <div id="units-no-results" class="hidden text-center py-10 px-4 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
-                    <p class="font-display font-bold text-navy text-base">No matching unit or branch found</p>
-                    <button type="button" id="reset-units-filter" class="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy-light transition-colors">
-                        Show All 17
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- TAB 4: HEALTH DIRECTORY (STRICT ORDER: MOH -> BH & DH -> PMCU)        -->
-        <!-- ===================================================================== -->
-        <section id="panel-directory" data-tab="directory" class="tab-panel hidden py-10 sm:py-16 bg-slate-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mx-auto text-center mb-8 sm:mb-10">
-                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy tracking-tight">
-                        Health Directory
-                    </h2>
-                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                        MOH Offices, Base &amp; Divisional Hospitals (BH &amp; DH), and Primary Medical Care Units (PMCU)
-                    </p>
-                </div>
-
-                <!-- Search Bar Only (No Sub-Tabs) -->
-                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-card mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="relative flex-1 max-w-md">
-                        <input type="text" id="directory-filter-input" placeholder="Search institution or telephone..." aria-label="Search institution or telephone" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-navy">
-                    </div>
-                    <div id="directory-status-count" class="text-xs sm:text-sm font-semibold text-slate-600">
-                        Showing all 37 institutions
-                    </div>
-                </div>
-
-                <!-- Single Unified Ordered Directory Container -->
-                <div id="directory-ordered-container" class="space-y-6"></div>
-
-                <div id="directory-no-results" class="hidden text-center py-10 px-4 bg-white rounded-2xl border border-dashed border-slate-300 mt-4">
-                    <p class="font-display font-bold text-navy text-base">No matching health institution found</p>
-                    <button type="button" id="reset-directory-filter" class="mt-3 px-4 py-2 rounded-xl bg-navy text-white text-xs sm:text-sm font-semibold hover:bg-navy-light transition-colors">
-                        Show All 37
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===================================================================== -->
-        <!-- TAB 5: CONTACT US (SOLE PLACE FOR DR. S. RAJHKUMAR & CONTACT DETAILS) -->
-        <!-- ===================================================================== -->
-        <section id="panel-contact" data-tab="contact" class="tab-panel hidden py-10 sm:py-16 bg-gradient-to-b from-slate-50 to-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="max-w-3xl mx-auto text-center mb-10">
-                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl lg:text-4xl text-navy tracking-tight">
-                        Contact Us
-                    </h2>
-                    <p class="text-slate-600 mt-2 text-sm sm:text-base">
-                        Regional Directorate of Health Services – Polonnaruwa
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                    <!-- Official Contact Details Card (Exclusive to Contact Us Tab) -->
-                    <div class="lg:col-span-5 bg-navy text-white rounded-3xl p-7 sm:p-8 shadow-soft space-y-5">
-                        <div>
-                            <span class="inline-block px-3 py-1 rounded-full bg-white/10 text-ochre-light text-xs font-bold uppercase tracking-wider">
-                                Directorate Contact
-                            </span>
-                            <h3 class="font-display font-bold text-xl text-white mt-3">
-                                Dr. S. Rajhkumar
-                            </h3>
-                            <p class="text-sm font-semibold text-ochre-light mt-0.5">
-                                Regional Director of Health Services
-                            </p>
-                            <p class="text-xs text-slate-300 mt-0.5">
-                                Specialist in Medical Administration
-                            </p>
-                        </div>
-
-                        <div class="border-t border-white/15 pt-4 space-y-4 text-sm">
-                            <div>
-                                <div class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Mobile</div>
-                                <div class="flex items-center gap-2.5 mt-1">
-                                    <a href="tel:0773500770" class="font-bold text-base text-white hover:text-ochre-light underline decoration-white/30 underline-offset-4">
-                                        0773500770
-                                    </a>
-                                    <button type="button" onclick="copyText('0773500770', 'Mobile number copied')" class="text-xs bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg transition-colors">
-                                        Copy
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Official Email</div>
-                                <div class="flex flex-wrap items-center gap-2 mt-1">
-                                    <a href="mailto:rdhspolonnaruwa@health.gov.lk" class="font-bold text-sm sm:text-base text-white hover:text-ochre-light underline decoration-white/30 underline-offset-4 break-all">
-                                        rdhspolonnaruwa@health.gov.lk
-                                    </a>
-                                    <button type="button" onclick="copyText('rdhspolonnaruwa@health.gov.lk', 'Email address copied')" class="text-xs bg-white/15 hover:bg-white/25 text-white px-2.5 py-1 rounded-lg transition-colors">
-                                        Copy
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div>
-                                <div class="text-xs uppercase tracking-wider text-slate-300 font-semibold">Station</div>
-                                <p class="text-sm text-slate-100 mt-1">
-                                    Regional Directorate of Health Services – Polonnaruwa, Sri Lanka
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Simple Inquiry Form -->
-                    <div class="lg:col-span-7 bg-white rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-soft">
-                        <h3 class="font-display font-bold text-xl text-navy">Send an Inquiry</h3>
-                        <p class="text-sm text-slate-500 mt-1 mb-5">
-                            Prepare an inquiry or open your email client addressed to rdhspolonnaruwa@health.gov.lk.
-                        </p>
-
-                        <div id="inquiry-confirmation" class="hidden mb-5 p-4 rounded-2xl bg-sage-soft border border-sage text-navy text-sm font-medium">
-                            Your inquiry has been prepared. You can also launch your email application directly below.
-                        </div>
-
-                        <form id="inquiry-form" class="space-y-4" novalidate>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label for="inq-name" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Your Name</label>
-                                    <input type="text" id="inq-name" required placeholder="Full name" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-navy">
-                                </div>
-                                <div>
-                                    <label for="inq-phone-email" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Phone or Email</label>
-                                    <input type="text" id="inq-phone-email" required placeholder="Contact number or email" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-navy">
-                                </div>
-                            </div>
-
-                            <div>
-                                <label for="inq-subject" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Subject</label>
-                                <input type="text" id="inq-subject" placeholder="Inquiry subject" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-navy">
-                            </div>
-
-                            <div>
-                                <label for="inq-message" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-1.5">Message</label>
-                                <textarea id="inq-message" rows="4" required placeholder="Write your message..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-slate-800 focus:outline-none focus:border-navy"></textarea>
-                            </div>
-
-                            <div class="flex flex-col sm:flex-row gap-3 pt-1">
-                                <button type="submit" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-semibold transition-colors">
-                                    Prepare Inquiry
-                                </button>
-                                <button type="button" id="open-email-client-btn" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-ochre-soft hover:bg-ochre/25 text-navy border border-ochre text-sm font-semibold transition-colors">
-                                    Open Email App
-                                </button>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Clean, Minimal Footer -->
-    <footer class="bg-navy-dark text-slate-200 py-3.5 border-t-2 border-ochre mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2.5 text-xs">
-            <div class="flex items-center gap-2.5">
-                <div id="logo-slot-footer" class="flex-shrink-0 rounded-lg bg-white p-1 overflow-hidden"></div>
-                <span class="font-display font-semibold text-white">Regional Directorate of Health Services – Polonnaruwa</span>
-            </div>
-            <span class="italic text-ochre-light">Healthy People, Prosperous Polonnaruwa</span>
+          </div>
         </div>
-    </footer>
 
-    <script>
-        // =====================================================================
-        // 1. INLINE EMBLEM RENDERER (PRESERVES EXACT COLORS, SHAPES & WORDS)
-        // =====================================================================
-        function createPolonnaruwaEmblemSvg(width, height, cssClass, ariaLabel) {
-            return `
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 595" width="${width}" height="${height}" class="${cssClass}" role="img" aria-label="${ariaLabel}">
-  <rect width="800" height="595" fill="#FFFFFF"/>
+        <!-- Quick Interactive Summary Cards -->
+        <div class="stats-grid">
+          <div class="stat-card" data-tab-target="directory" data-dir-filter="BH">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Base Hospitals</div>
+            <div class="stat-desc">Medirigiriya (BH-A), Hingurakgoda &amp; Welikanda (BH-B)</div>
+          </div>
+          <div class="stat-card" data-tab-target="directory" data-dir-filter="DH">
+            <div class="stat-number">8</div>
+            <div class="stat-label">Divisional Hospitals</div>
+            <div class="stat-desc">District-wide inpatient &amp; outpatient care</div>
+          </div>
+          <div class="stat-card" data-tab-target="directory" data-dir-filter="PMCU">
+            <div class="stat-number">18</div>
+            <div class="stat-label">PMCUs</div>
+            <div class="stat-desc">Primary Medical Care Units across Polonnaruwa</div>
+          </div>
+          <div class="stat-card" data-tab-target="directory" data-dir-filter="MOH">
+            <div class="stat-number">8</div>
+            <div class="stat-label">MOH Areas</div>
+            <div class="stat-desc">Preventive &amp; community health divisions</div>
+          </div>
+        </div>
 
-  <!-- Faint Polonnaruwa Vatadage & Stupa Linework -->
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <g stroke="#D4A024" stroke-width="1.5" opacity="0.65">
-      <polygon points="400,104 391,158 409,158"/>
-      <line x1="393" y1="122" x2="407" y2="122"/>
-      <line x1="392" y1="134" x2="408" y2="134"/>
-      <line x1="391" y1="146" x2="409" y2="146"/>
-      <rect x="387" y="158" width="26" height="9" rx="1"/>
-      <path d="M 358,215 A 42,46 0 0 1 442,215"/>
-      <rect x="352" y="255" width="96" height="44"/>
-      <line x1="364" y1="263" x2="436" y2="263"/>
-      <line x1="364" y1="271" x2="436" y2="271"/>
-      <line x1="364" y1="279" x2="436" y2="279"/>
-      <line x1="364" y1="287" x2="436" y2="287"/>
-      <path d="M 342,299 L 342,272 A 10,10 0 0 1 362,272 L 362,299 Z"/>
-      <path d="M 438,299 L 438,272 A 10,10 0 0 1 458,272 L 458,299 Z"/>
-    </g>
-    <g stroke="#9BBBE3" stroke-width="1.5" opacity="0.75">
-      <path d="M 244,185 C 244,142 556,142 556,185"/>
-      <path d="M 250,192 C 250,152 550,152 550,192"/>
-      <path d="M 232,248 C 232,216 568,216 568,248"/>
-      <rect x="242" y="186" width="8" height="44"/><rect x="239" y="182" width="14" height="4"/>
-      <rect x="276" y="176" width="9" height="48"/><rect x="273" y="172" width="15" height="4"/>
-      <rect x="316" y="170" width="9" height="50"/><rect x="313" y="166" width="15" height="4"/>
-      <rect x="475" y="170" width="9" height="50"/><rect x="472" y="166" width="15" height="4"/>
-      <rect x="515" y="176" width="9" height="48"/><rect x="512" y="172" width="15" height="4"/>
-      <rect x="550" y="186" width="8" height="44"/><rect x="547" y="182" width="14" height="4"/>
-    </g>
-  </g>
+        <!-- Home Two-Column Overview -->
+        <div class="home-two-col">
+          <div class="panel-card">
+            <h3>Regional Health Governance</h3>
+            <p style="color: var(--text-muted); font-size: 0.94rem; margin-bottom: 12px;">
+              The Regional Directorate of Health Services &ndash; Polonnaruwa guides district health planning, quality and patient safety, specialized public health programs, supply chain management, and institutional operations across 37 listed hospitals, PMCUs, and MOH divisions.
+            </p>
+            <p style="color: var(--text-muted); font-size: 0.94rem;">
+              Our work is anchored in five core value pillars&mdash;Compassion, Excellence, Integrity, Innovation, and Sustainability&mdash;supporting safe, equitable, and sustainable health services for every community in Polonnaruwa.
+            </p>
+          </div>
 
-  <!-- Soft Blue Left Leaf (#9BBBE3) -->
-  <g fill="#9BBBE3">
-    <path d="M 218,248 C 192,190 120,148 32,188 C 36,193 48,198 64,203 C 54,207 45,211 41,214 C 52,226 67,237 86,244 C 106,236 125,227 137,221 C 139,224 140,226 138,228 C 125,235 108,243 93,247 C 117,255 144,257 170,248 C 176,240 183,231 189,225 C 191,227 192,229 190,231 C 185,236 181,241 178,245 C 192,240 205,242 218,248 Z"/>
-    <path d="M 214,244 C 165,220 112,198 56,184" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
-  </g>
-
-  <!-- Sage Green Right Branch (#98C379) -->
-  <g fill="#98C379">
-    <path d="M 604,284 C 655,244 684,180 680,104" fill="none" stroke="#98C379" stroke-width="3.2" stroke-linecap="round"/>
-    <path d="M 624,264 C 602,245 602,216 618,198 C 632,216 634,244 624,264 Z"/>
-    <path d="M 646,238 C 624,218 626,188 644,170 C 656,190 656,218 646,238 Z"/>
-    <path d="M 664,206 C 644,186 648,158 666,142 C 676,162 674,188 664,206 Z"/>
-    <path d="M 676,170 C 660,152 664,126 680,112 C 688,130 684,154 676,170 Z"/>
-    <path d="M 626,266 C 654,254 686,258 706,274 C 682,286 650,284 626,266 Z"/>
-    <path d="M 648,240 C 676,224 712,224 736,236 C 712,254 676,256 648,240 Z"/>
-    <path d="M 666,208 C 694,188 730,184 756,192 C 734,214 698,220 666,208 Z"/>
-    <path d="M 677,172 C 702,152 732,144 756,148 C 738,168 708,178 677,172 Z"/>
-    <path d="M 681,136 C 700,118 724,108 744,108 C 730,126 706,138 681,136 Z"/>
-  </g>
-
-  <!-- Gold Heart (#D4A024) -->
-  <path fill="#D4A024" d="M 398,94 C 350,48 256,16 196,72 C 134,130 174,234 306,294 C 216,230 186,146 232,102 C 276,60 352,82 396,114 C 399,116 402,116 405,113 C 446,66 528,36 578,82 C 632,130 610,224 532,286 C 636,232 686,122 622,52 C 562,-12 456,28 398,94 Z"/>
-
-  <!-- Deep Navy Figures (#0B2D5B) -->
-  <g fill="#0B2D5B">
-    <circle cx="352" cy="144" r="20"/>
-    <path d="M 278,154 C 314,158 338,172 356,172 C 374,172 384,148 386,108 C 387,104 391,104 392,108 C 406,162 406,226 364,288 C 362,291 358,290 359,286 C 364,266 366,246 365,232 C 348,252 326,274 308,284 C 305,286 303,283 305,280 C 334,244 348,200 278,158 C 275,156 276,154 278,154 Z"/>
-    <circle cx="476" cy="138" r="20"/>
-    <path d="M 456,92 C 459,89 462,91 460,95 C 446,128 446,158 468,164 C 488,169 514,154 534,154 C 537,154 537,157 534,158 C 476,186 464,226 482,276 C 483,279 480,281 477,279 C 456,264 440,240 432,218 C 426,236 426,256 429,276 C 430,280 426,281 424,278 C 398,224 410,148 456,92 Z"/>
-  </g>
-
-  <!-- Gold Cupped Hand (#D4A024) -->
-  <path fill="#D4A024" d="M 182,262 C 194,254 212,262 228,278 C 282,328 368,354 448,332 C 474,324 498,310 516,300 C 518,298 516,296 513,297 C 464,316 406,336 376,304 C 373,301 375,299 379,300 C 424,308 468,288 508,276 C 566,258 634,296 676,396 C 618,342 544,344 468,368 C 362,400 248,364 182,282 C 174,272 175,266 182,262 Z"/>
-
-  <!-- Deep Navy Lower Wave (#0B2D5B) -->
-  <path fill="#0B2D5B" d="M 70,418 C 148,376 232,364 316,380 C 376,392 426,392 486,378 C 564,360 638,376 714,418 C 636,386 562,380 486,396 C 426,408 376,408 316,396 C 232,380 148,386 70,418 Z"/>
-
-  <!-- Stacked Word Order -->
-  <text x="400" y="484" text-anchor="middle" fill="#0B2D5B" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="68" letter-spacing="1.5">POLONNARUWA</text>
-  <line x1="20" y1="514" x2="108" y2="514" stroke="#0B2D5B" stroke-width="4" stroke-linecap="round"/>
-  <text x="400" y="525" text-anchor="middle" fill="#0B2D5B" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-weight="800" font-size="33" letter-spacing="1.8">DISTRICT HEALTH SERVICES</text>
-  <line x1="692" y1="514" x2="780" y2="514" stroke="#0B2D5B" stroke-width="4" stroke-linecap="round"/>
-  <text x="400" y="562" text-anchor="middle" fill="#0B2D5B" font-family="'Plus Jakarta Sans', 'Inter', Arial, sans-serif" font-style="italic" font-weight="600" font-size="29" letter-spacing="0.4">Healthy People, Prosperous Polonnaruwa</text>
-  <path fill="#D4A024" d="M 148,588 C 296,568 504,568 652,588 C 504,580 296,580 148,588 Z"/>
-</svg>`;
-        }
-
-        function mountEmblems() {
-            const label = 'POLONNARUWA - DISTRICT HEALTH SERVICES - Healthy People, Prosperous Polonnaruwa';
-            const headerEl = document.getElementById('logo-slot-header');
-            const homeEl = document.getElementById('logo-slot-home');
-            const footerEl = document.getElementById('logo-slot-footer');
-
-            if (headerEl) headerEl.innerHTML = createPolonnaruwaEmblemSvg(60, 42, 'logo-header', label);
-            if (homeEl) homeEl.innerHTML = createPolonnaruwaEmblemSvg(220, 165, 'logo-home', label);
-            if (footerEl) footerEl.innerHTML = createPolonnaruwaEmblemSvg(50, 36, 'logo-footer', label);
-        }
-
-        // =====================================================================
-        // 2. SANDBOX-SAFE TOP-LEVEL TAB CONTROLLER
-        // =====================================================================
-        const TAB_IDS = ['home', 'vision-values', 'units', 'directory', 'contact'];
-        let currentActiveTab = 'home';
-
-        function switchTab(tabId, skipHashWrite = false) {
-            const targetId = TAB_IDS.includes(tabId) ? tabId : 'home';
-            currentActiveTab = targetId;
-
-            TAB_IDS.forEach(id => {
-                const panel = document.getElementById(`panel-${id}`);
-                if (panel) {
-                    const active = id === targetId;
-                    panel.classList.toggle('hidden', !active);
-                    panel.style.display = active ? 'block' : 'none';
-                }
-            });
-
-            document.querySelectorAll('.top-tab-btn').forEach(btn => {
-                const isSelected = btn.getAttribute('data-tab') === targetId;
-                btn.setAttribute('aria-selected', isSelected ? 'true' : 'false');
-                btn.classList.toggle('is-active', isSelected);
-            });
-
-            if (!skipHashWrite) {
-                try {
-                    if (window.history && typeof window.history.replaceState === 'function') {
-                        window.history.replaceState(null, '', `#${targetId}`);
-                    }
-                } catch (err) {
-                    // Safely ignore sandboxed iframe history restrictions
-                }
-            }
-
-            try {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            } catch (err) {
-                window.scrollTo(0, 0);
-            }
-        }
-        window.switchTab = switchTab;
-
-        // =====================================================================
-        // 3. 17 UNITS & BRANCHES DATA & RENDERER
-        // =====================================================================
-        const UNITS_AND_BRANCHES = [
-            'Regional Epidemiology',
-            'Maternal & Child Health',
-            'District Dental Services',
-            'Mental Health Services',
-            'Non-Communicable Diseases',
-            'Chronic Kidney Diseases',
-            'Quality and Safety Management',
-            'Vector-Borne Diseases',
-            'Venereology / STD',
-            'Chest Clinic',
-            'Planning',
-            'Administration Branch',
-            'Establishment Branch',
-            'Accounts Branch',
-            'FDI',
-            'RMSD',
-            'Central Lab'
-        ];
-
-        let unitFilterQuery = '';
-
-        function renderUnitsList() {
-            const grid = document.getElementById('units-list-grid');
-            const status = document.getElementById('units-status-count');
-            const emptyBox = document.getElementById('units-no-results');
-            const q = unitFilterQuery.trim().toLowerCase();
-
-            const matches = UNITS_AND_BRANCHES.filter(name => !q || name.toLowerCase().includes(q));
-            status.textContent = matches.length === UNITS_AND_BRANCHES.length
-                ? `Showing all ${UNITS_AND_BRANCHES.length} units & branches`
-                : `Showing ${matches.length} of ${UNITS_AND_BRANCHES.length} units & branches`;
-
-            if (matches.length === 0) {
-                grid.innerHTML = '';
-                emptyBox.classList.remove('hidden');
-                return;
-            }
-
-            emptyBox.classList.add('hidden');
-            grid.innerHTML = matches.map((unitName, idx) => `
-                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-card flex items-center gap-3.5">
-                    <span class="w-8 h-8 rounded-xl bg-navy/10 text-navy font-display font-bold text-xs flex items-center justify-center flex-shrink-0">
-                        ${String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <h3 class="font-display font-bold text-base text-navy leading-snug">
-                        ${unitName}
-                    </h3>
+          <div class="panel-card">
+            <h3>Navigate Sections</h3>
+            <div class="quick-jump-list">
+              <button class="quick-jump-item" data-tab-target="vision-values">
+                <div>
+                  <span class="quick-jump-title">Vision, Mission &amp; Five Core Values</span>
+                  <span class="quick-jump-meta">Institutional philosophy &amp; value pillars</span>
                 </div>
-            `).join('');
+                <span style="color: var(--navy); font-weight: 700;">&rarr;</span>
+              </button>
+              <button class="quick-jump-item" data-tab-target="units">
+                <div>
+                  <span class="quick-jump-title">17 Units &amp; Branches</span>
+                  <span class="quick-jump-meta">Epidemiology, MCH, NCD, CKD, RMSD, Planning &amp; more</span>
+                </div>
+                <span style="color: var(--navy); font-weight: 700;">&rarr;</span>
+              </button>
+              <button class="quick-jump-item" data-tab-target="contact">
+                <div>
+                  <span class="quick-jump-title">Contact Us</span>
+                  <span class="quick-jump-meta">Direct directorate contact &amp; inquiry form</span>
+                </div>
+                <span style="color: var(--navy); font-weight: 700;">&rarr;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: VISION & VALUES -->
+      <section id="tab-vision-values" class="tab-panel" role="tabpanel" aria-labelledby="Vision & Values">
+        <div class="section-header">
+          <span class="section-kicker">Strategic Direction</span>
+          <h2 class="section-title">Vision, Mission &amp; Core Value Pillars</h2>
+          <p class="section-subtitle">
+            Regional Directorate of Health Services &ndash; Polonnaruwa strategic foundation guiding clinical quality, public health programs, and institutional excellence.
+          </p>
+        </div>
+
+        <div class="vm-grid">
+          <div class="vm-card vision-card">
+            <span class="vm-tag">Vision</span>
+            <p class="vm-text">
+              A HEALTHIER NATION that contributes to its economic, social, mental and spiritual development.
+            </p>
+          </div>
+          <div class="vm-card mission-card">
+            <span class="vm-tag">Mission</span>
+            <p class="vm-text">
+              We provide QUALITY &amp; SAFE health services in an EMPATHETIC environment through SUSTAINABLE SYSTEMS.
+            </p>
+          </div>
+        </div>
+
+        <div class="philosophy-banner">
+          <div class="philosophy-quote">
+            &ldquo;Compassion in service. Excellence in performance. Integrity in action. Innovation in practice. Sustainability in everything.&rdquo;
+          </div>
+          <div class="philosophy-caption">
+            Institutional Philosophy &mdash; Providing a coherent foundation for the RDHS vision, mission, organisational culture, and National Productivity Award application.
+          </div>
+        </div>
+
+        <div class="section-header" style="margin-bottom: 16px;">
+          <h3 style="font-size: 1.25rem; font-weight: 800; color: var(--navy);">Our Five Core Value Pillars</h3>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-num">1</div>
+            <div class="pillar-title">COMPASSION</div>
+            <p class="pillar-desc">Empathy, dignity, respect and equity in every interaction.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">2</div>
+            <div class="pillar-title">EXCELLENCE</div>
+            <p class="pillar-desc">Quality, safety, continuous improvement and professional excellence.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">3</div>
+            <div class="pillar-title">INTEGRITY</div>
+            <p class="pillar-desc">Honesty, transparency, accountability and responsibility.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">4</div>
+            <div class="pillar-title">INNOVATION</div>
+            <p class="pillar-desc">Creativity, digital transformation, productivity and efficiency.</p>
+          </article>
+          <article class="pillar-card">
+            <div class="pillar-num">5</div>
+            <div class="pillar-title">SUSTAINABILITY</div>
+            <p class="pillar-desc">Resilience, teamwork, collaboration and responsible resource utilisation.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 3: UNITS & BRANCHES -->
+      <section id="tab-units" class="tab-panel" role="tabpanel" aria-labelledby="Units & Branches">
+        <div class="section-header">
+          <span class="section-kicker">Operational Structure</span>
+          <h2 class="section-title">Units &amp; Branches Under RDHS</h2>
+          <p class="section-subtitle">
+            Seventeen specialized public health units, diagnostic &amp; quality divisions, and administrative branches operating under the Regional Directorate of Health Services &ndash; Polonnaruwa.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="search" id="unitSearch" class="search-input" placeholder="Search units (e.g., Epidemiology, MCH, CKD, RMSD, Planning, FDI)..." aria-label="Search units and branches" />
+          </div>
+          <div class="filter-group" id="unitFilters">
+            <button class="filter-pill active" data-unit-cat="all">All (17)</button>
+            <button class="filter-pill" data-unit-cat="clinical">Public Health &amp; Clinical (8)</button>
+            <button class="filter-pill" data-unit-cat="quality">Quality, Planning &amp; Diagnostics (5)</button>
+            <button class="filter-pill" data-unit-cat="admin">Administration &amp; Support (4)</button>
+          </div>
+        </div>
+
+        <div class="units-grid" id="unitsGrid"></div>
+      </section>
+
+      <!-- TAB 4: HEALTH DIRECTORY -->
+      <section id="tab-directory" class="tab-panel" role="tabpanel" aria-labelledby="Health Directory">
+        <div class="section-header">
+          <span class="section-kicker">District Service Network</span>
+          <h2 class="section-title">Hospital &amp; MOH Contact Directory</h2>
+          <p class="section-subtitle">
+            Complete directory of 37 institutions across Polonnaruwa including Base Hospitals (BH-A &amp; BH-B), Divisional Hospitals (DH), Primary Medical Care Units (PMCU), and Medical Officer of Health (MOH) offices.
+          </p>
+        </div>
+
+        <div class="controls-bar">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <input type="search" id="dirSearch" class="search-input" placeholder="Search institution name, category, or phone number..." aria-label="Search health institutions" />
+          </div>
+          <div class="filter-group" id="dirFilters">
+            <button class="filter-pill active" data-dir-cat="all">All (37)</button>
+            <button class="filter-pill" data-dir-cat="BH">Base Hospitals (3)</button>
+            <button class="filter-pill" data-dir-cat="DH">Divisional Hospitals (8)</button>
+            <button class="filter-pill" data-dir-cat="PMCU">PMCU (18)</button>
+            <button class="filter-pill" data-dir-cat="MOH">MOH (8)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-meta-bar">
+            <span id="dirCountLabel">Showing 37 of 37 institutions</span>
+            <span>Numbers marked <strong>Not verified</strong> are awaiting telephone confirmation</span>
+          </div>
+          <div class="table-responsive">
+            <table class="directory-table">
+              <thead>
+                <tr>
+                  <th style="width: 70px;">No.</th>
+                  <th>Category</th>
+                  <th>Institution</th>
+                  <th>Contact Number</th>
+                  <th style="width: 150px;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="directoryTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CONTACT US (Sole place for Dr. S. Rajhkumar & contact details) -->
+      <section id="tab-contact" class="tab-panel" role="tabpanel" aria-labelledby="Contact Us">
+        <div class="section-header">
+          <span class="section-kicker">Direct Communication</span>
+          <h2 class="section-title">Contact Us</h2>
+          <p class="section-subtitle">
+            Connect directly with the Regional Directorate of Health Services &ndash; Polonnaruwa for official correspondence, coordination, and public inquiries.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="director-card">
+            <span class="director-role-badge">Regional Leadership</span>
+            <h3 class="director-name">Dr. S. Rajhkumar</h3>
+            <div class="director-designation">Specialist in Medical Administration</div>
+
+            <div class="contact-detail-list">
+              <div class="contact-detail-row">
+                <span class="contact-label">Mobile</span>
+                <a class="contact-value" href="tel:0773500770">0773500770</a>
+              </div>
+              <div class="contact-detail-row">
+                <span class="contact-label">Email</span>
+                <a class="contact-value" href="mailto:rdhspolonnaruwa@health.gov.lk">rdhspolonnaruwa@health.gov.lk</a>
+              </div>
+              <div class="contact-detail-row">
+                <span class="contact-label">Directorate</span>
+                <span class="contact-value" style="text-decoration: none;">Regional Directorate of Health Services &ndash; Polonnaruwa</span>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+              <a class="btn btn-navy" href="tel:0773500770">Call 0773500770</a>
+              <button type="button" class="btn btn-soft" id="copyContactBtn">Copy Contact Details</button>
+            </div>
+          </div>
+
+          <div class="form-card">
+            <h3 style="font-size: 1.18rem; font-weight: 800; color: var(--navy);">Send an Inquiry</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 4px;">
+              Prepare a message to send via your email client to <strong>rdhspolonnaruwa@health.gov.lk</strong>.
+            </p>
+
+            <form id="inquiryForm" class="form-grid">
+              <div class="form-group">
+                <label for="senderName" class="field-label">Your Name</label>
+                <input type="text" id="senderName" class="form-control" placeholder="Full name" required />
+              </div>
+              <div class="form-group">
+                <label for="senderPhone" class="field-label">Contact Phone</label>
+                <input type="tel" id="senderPhone" class="form-control" placeholder="07X XXX XXXX" />
+              </div>
+              <div class="form-group full-width">
+                <label for="targetUnit" class="field-label">Related Unit / Branch (Optional)</label>
+                <select id="targetUnit" class="form-control">
+                  <option value="General Directorate Inquiry">General Directorate Inquiry</option>
+                  <option value="Regional Epidemiology">Regional Epidemiology</option>
+                  <option value="Maternal & Child Health">Maternal &amp; Child Health</option>
+                  <option value="District Dental Services">District Dental Services</option>
+                  <option value="Mental Health Services">Mental Health Services</option>
+                  <option value="Non Communicable Diseases">Non Communicable Diseases</option>
+                  <option value="Chronic Kidney Diseases">Chronic Kidney Diseases</option>
+                  <option value="Quality and Safety Management">Quality and Safety Management</option>
+                  <option value="Vector Borne Diseases">Vector Borne Diseases</option>
+                  <option value="Venereology / STD">Venereology / STD</option>
+                  <option value="Chest Clinic">Chest Clinic</option>
+                  <option value="Planning">Planning</option>
+                  <option value="Administration Branch">Administration Branch</option>
+                  <option value="Establishment Branch">Establishment Branch</option>
+                  <option value="Accounts Branch">Accounts Branch</option>
+                  <option value="FDI">FDI</option>
+                  <option value="RMSD">RMSD</option>
+                  <option value="Central Lab">Central Lab</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label for="messageBody" class="field-label">Message</label>
+                <textarea id="messageBody" class="form-control" placeholder="Write your message or inquiry details..." required></textarea>
+              </div>
+              <div class="form-group full-width" style="flex-direction: row; gap: 10px; align-items: center;">
+                <button type="submit" class="btn btn-gold">Compose Email</button>
+                <button type="reset" class="btn btn-soft">Clear</button>
+              </div>
+            </form>
+
+            <div id="formFeedback" class="form-feedback" role="status"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Streamlined Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color: #FFFFFF;">Regional Directorate of Health Services &ndash; Polonnaruwa</strong>
+        <span style="display: block; font-size: 0.78rem; color: rgba(255,255,255,0.65);">
+          Healthy People, Prosperous Polonnaruwa
+        </span>
+      </div>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-tab-target="home">Home</button>
+        <button type="button" class="footer-link-btn" data-tab-target="vision-values">Vision &amp; Values</button>
+        <button type="button" class="footer-link-btn" data-tab-target="units">Units &amp; Branches</button>
+        <button type="button" class="footer-link-btn" data-tab-target="directory">Health Directory</button>
+        <button type="button" class="footer-link-btn" data-tab-target="contact">Contact Us</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const UNITS_DATA = [
+      {
+        name: "Regional Epidemiology",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Disease surveillance, outbreak investigation, immunization tracking, and public health alerts."
+      },
+      {
+        name: "Maternal & Child Health",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Antenatal and postnatal care, child nutrition, growth monitoring, and family health services."
+      },
+      {
+        name: "District Dental Services",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Preventive oral health, dental clinics, and community dental care across the district."
+      },
+      {
+        name: "Mental Health Services",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Community mental health outreach, psychosocial support, and clinical care coordination."
+      },
+      {
+        name: "Non Communicable Diseases",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Healthy lifestyle screening, diabetes, hypertension, and chronic disease clinic support."
+      },
+      {
+        name: "Chronic Kidney Diseases",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Early detection, screening programs, patient registries, and kidney care coordination."
+      },
+      {
+        name: "Vector Borne Diseases",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Dengue, filariasis, leishmaniasis, and vector control surveillance and field operations."
+      },
+      {
+        name: "Venereology / STD",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Confidential screening, counseling, prevention, and sexually transmitted infection care."
+      },
+      {
+        name: "Chest Clinic",
+        category: "clinical",
+        categoryLabel: "Public Health & Clinical",
+        scope: "Tuberculosis diagnosis, DOTS treatment follow-up, and respiratory health control."
+      },
+      {
+        name: "Quality and Safety Management",
+        category: "quality",
+        categoryLabel: "Quality, Planning & Diagnostics",
+        scope: "Healthcare quality standards, patient safety initiatives, risk management, and clinical audits."
+      },
+      {
+        name: "Planning",
+        category: "quality",
+        categoryLabel: "Quality, Planning & Diagnostics",
+        scope: "Annual health plans, service mapping, health statistics, and performance monitoring."
+      },
+      {
+        name: "FDI",
+        category: "quality",
+        categoryLabel: "Quality, Planning & Diagnostics",
+        scope: "Food and Drugs Inspectorate regulatory oversight, food safety, and pharmacy compliance."
+      },
+      {
+        name: "Central Lab",
+        category: "quality",
+        categoryLabel: "Quality, Planning & Diagnostics",
+        scope: "Diagnostic laboratory testing, specimen quality assurance, and public health lab support."
+      },
+      {
+        name: "Administration Branch",
+        category: "admin",
+        categoryLabel: "Administration & Support",
+        scope: "General administration, official correspondence, transport, and facility operations."
+      },
+      {
+        name: "Establishment Branch",
+        category: "admin",
+        categoryLabel: "Administration & Support",
+        scope: "Human resource management, cadre allocation, transfers, appointments, and staff records."
+      },
+      {
+        name: "Accounts Branch",
+        category: "admin",
+        categoryLabel: "Administration & Support",
+        scope: "Financial management, budget execution, payments, procurement accounting, and audits."
+      },
+      {
+        name: "RMSD",
+        category: "admin",
+        categoryLabel: "Administration & Support",
+        scope: "Regional Medical Supplies Division managing pharmaceuticals, surgical items, and medical stock."
+      }
+    ];
+
+    const DIRECTORY_DATA = [
+      { no: 1, category: "BH-A", group: "BH", institution: "Medirigiriya", contact: "027 224 8261" },
+      { no: 2, category: "BH-B", group: "BH", institution: "Hingurakgoda", contact: "027 224 6261" },
+      { no: 3, category: "BH-B", group: "BH", institution: "Welikanda", contact: "027 225 9426" },
+      { no: 4, category: "DH", group: "DH", institution: "Aralaganwila", contact: "027 222 3079" },
+      { no: 5, category: "DH", group: "DH", institution: "Bakamuna", contact: "066 225 6661" },
+      { no: 6, category: "DH", group: "DH", institution: "Pulasthigama", contact: "Not verified" },
+      { no: 7, category: "DH", group: "DH", institution: "Attanakadawala", contact: "Not verified" },
+      { no: 8, category: "DH", group: "DH", institution: "Diyabeduma", contact: "Not verified" },
+      { no: 9, category: "DH", group: "DH", institution: "Galamuna", contact: "Not verified" },
+      { no: 10, category: "DH", group: "DH", institution: "Jayanthipura", contact: "Not verified" },
+      { no: 11, category: "DH", group: "DH", institution: "Manampitiya", contact: "Not verified" },
+      { no: 12, category: "PMCU", group: "PMCU", institution: "Ambagaswewa", contact: "Not verified" },
+      { no: 13, category: "PMCU", group: "PMCU", institution: "Aselapura", contact: "Not verified" },
+      { no: 14, category: "PMCU", group: "PMCU", institution: "Bogaswewa", contact: "Not verified" },
+      { no: 15, category: "PMCU", group: "PMCU", institution: "Damminna", contact: "Not verified" },
+      { no: 16, category: "PMCU", group: "PMCU", institution: "Divulankadawala", contact: "Not verified" },
+      { no: 17, category: "PMCU", group: "PMCU", institution: "Ellewewa", contact: "Not verified" },
+      { no: 18, category: "PMCU", group: "PMCU", institution: "Galoya", contact: "Not verified" },
+      { no: 19, category: "PMCU", group: "PMCU", institution: "Hatharaskotuwa", contact: "027 328 3154" },
+      { no: 20, category: "PMCU", group: "PMCU", institution: "Kekuluwela", contact: "Not verified" },
+      { no: 21, category: "PMCU", group: "PMCU", institution: "Meegaswewa", contact: "Not verified" },
+      { no: 22, category: "PMCU", group: "PMCU", institution: "Nuwaragala", contact: "Not verified" },
+      { no: 23, category: "PMCU", group: "PMCU", institution: "Onegama", contact: "Not verified" },
+      { no: 24, category: "PMCU", group: "PMCU", institution: "Parakramasamudraya", contact: "Not verified" },
+      { no: 25, category: "PMCU", group: "PMCU", institution: "Sevanapitiya", contact: "Not verified" },
+      { no: 26, category: "PMCU", group: "PMCU", institution: "Singhapura", contact: "Not verified" },
+      { no: 27, category: "PMCU", group: "PMCU", institution: "Sripura", contact: "Not verified" },
+      { no: 28, category: "PMCU", group: "PMCU", institution: "Weheragala", contact: "Not verified" },
+      { no: 29, category: "PMCU", group: "PMCU", institution: "Wijepura", contact: "Not verified" },
+      { no: 30, category: "MOH", group: "MOH", institution: "Aralaganwila", contact: "Not verified" },
+      { no: 31, category: "MOH", group: "MOH", institution: "Siripura", contact: "Not verified" },
+      { no: 32, category: "MOH", group: "MOH", institution: "Elahera", contact: "066 225 6624" },
+      { no: 33, category: "MOH", group: "MOH", institution: "Hingurakgoda", contact: "027 224 6230" },
+      { no: 34, category: "MOH", group: "MOH", institution: "Lankapura", contact: "027 220 5770" },
+      { no: 35, category: "MOH", group: "MOH", institution: "Medirigiriya", contact: "027 224 8265" },
+      { no: 36, category: "MOH", group: "MOH", institution: "Thamankaduwa", contact: "027 222 2209" },
+      { no: 37, category: "MOH", group: "MOH", institution: "Welikanda", contact: "027 225 9082" }
+    ];
+
+    const VALID_TABS = ["home", "vision-values", "units", "directory", "contact"];
+    let activeUnitCat = "all";
+    let activeDirCat = "all";
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function activateTab(tabId, updateHash = true) {
+      if (!VALID_TABS.includes(tabId)) tabId = "home";
+
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("active", panel.id === `tab-${tabId}`);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isMatch = btn.dataset.tab === tabId;
+        btn.classList.toggle("active", isMatch);
+        btn.setAttribute("aria-selected", String(isMatch));
+      });
+
+      if (updateHash && window.location.hash !== `#${tabId}`) {
+        history.replaceState(null, "", `#${tabId}`);
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-tab-target], .tab-btn[data-tab]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        const target = el.dataset.tabTarget || el.dataset.tab;
+        const dirFilter = el.dataset.dirFilter;
+        if (el.tagName === "A") e.preventDefault();
+        if (dirFilter) {
+          setDirectoryFilter(dirFilter);
         }
+        activateTab(target);
+      });
+    });
 
-        // =====================================================================
-        // 4. HEALTH DIRECTORY DATA (STRICT ORDER: MOH -> BH & DH -> PMCU)
-        // =====================================================================
-        const DIRECTORY_SECTIONS = [
-            {
-                heading: 'MOH Offices',
-                items: [
-                    { name: 'Aralaganwila', phone: null },
-                    { name: 'Siripura', phone: null },
-                    { name: 'Elahera', phone: '066 225 6624' },
-                    { name: 'Hingurakgoda', phone: '027 224 6230' },
-                    { name: 'Lankapura', phone: '027 220 5770' },
-                    { name: 'Medirigiriya', phone: '027 224 8265' },
-                    { name: 'Thamankaduwa', phone: '027 222 2209' },
-                    { name: 'Welikanda', phone: '027 225 9082' }
-                ]
-            },
-            {
-                heading: 'BH & DH',
-                items: [
-                    { name: 'BH-A Medirigiriya', phone: '027 224 8261' },
-                    { name: 'BH-B Hingurakgoda', phone: '027 224 6261' },
-                    { name: 'BH-B Welikanda', phone: '027 225 9426' },
-                    { name: 'DH Aralaganwila', phone: '027 222 3079' },
-                    { name: 'DH Bakamuna', phone: '066 225 6661' },
-                    { name: 'DH Pulasthigama', phone: null },
-                    { name: 'DH Attanakadawala', phone: null },
-                    { name: 'DH Diyabeduma', phone: null },
-                    { name: 'DH Galamuna', phone: null },
-                    { name: 'DH Jayanthipura', phone: null },
-                    { name: 'DH Manampitiya', phone: null }
-                ]
-            },
-            {
-                heading: 'PMCU',
-                items: [
-                    { name: 'Ambagaswewa', phone: null },
-                    { name: 'Aselapura', phone: null },
-                    { name: 'Bogaswewa', phone: null },
-                    { name: 'Damminna', phone: null },
-                    { name: 'Divulankadawala', phone: null },
-                    { name: 'Ellewewa', phone: null },
-                    { name: 'Galoya', phone: null },
-                    { name: 'Hatharaskotuwa', phone: '027 328 3154' },
-                    { name: 'Kekuluwela', phone: null },
-                    { name: 'Meegaswewa', phone: null },
-                    { name: 'Nuwaragala', phone: null },
-                    { name: 'Onegama', phone: null },
-                    { name: 'Parakramasamudraya', phone: null },
-                    { name: 'Sevanapitiya', phone: null },
-                    { name: 'Singhapura', phone: null },
-                    { name: 'Sripura', phone: null },
-                    { name: 'Weheragala', phone: null },
-                    { name: 'Wijepura', phone: null }
-                ]
-            }
-        ];
+    function getUnitBadgeClass(cat) {
+      if (cat === "clinical") return "badge-clinical";
+      if (cat === "quality") return "badge-quality";
+      return "badge-admin";
+    }
 
-        let directoryFilterQuery = '';
+    function renderUnits() {
+      const query = document.getElementById("unitSearch").value.trim().toLowerCase();
+      const grid = document.getElementById("unitsGrid");
 
-        function renderOrderedDirectory() {
-            const container = document.getElementById('directory-ordered-container');
-            const status = document.getElementById('directory-status-count');
-            const emptyBox = document.getElementById('directory-no-results');
-            const q = directoryFilterQuery.trim().toLowerCase();
+      const filtered = UNITS_DATA.filter((u) => {
+        const matchesCat = activeUnitCat === "all" || u.category === activeUnitCat;
+        const matchesText =
+          !query ||
+          u.name.toLowerCase().includes(query) ||
+          u.categoryLabel.toLowerCase().includes(query) ||
+          u.scope.toLowerCase().includes(query);
+        return matchesCat && matchesText;
+      });
 
-            const totalAll = DIRECTORY_SECTIONS.reduce((sum, sec) => sum + sec.items.length, 0);
-            let totalVisible = 0;
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="panel-card" style="grid-column: 1 / -1; text-align: center; color: var(--text-muted);">No matching units or branches found.</div>`;
+        return;
+      }
 
-            const html = DIRECTORY_SECTIONS.map(section => {
-                const filteredItems = section.items.filter(item => {
-                    if (!q) return true;
-                    const phoneText = item.phone ? item.phone.toLowerCase() : 'not verified';
-                    return (
-                        section.heading.toLowerCase().includes(q) ||
-                        item.name.toLowerCase().includes(q) ||
-                        phoneText.includes(q)
-                    );
-                });
+      grid.innerHTML = filtered
+        .map(
+          (u) => `
+          <article class="unit-card">
+            <div>
+              <span class="unit-badge ${getUnitBadgeClass(u.category)}">${u.categoryLabel}</span>
+              <h3 class="unit-name">${u.name}</h3>
+              <p class="unit-desc">${u.scope}</p>
+            </div>
+            <div class="unit-footer">
+              <span>RDHS Polonnaruwa</span>
+              <button type="button" class="unit-inquire-btn" data-inquire-unit="${u.name}">Inquire</button>
+            </div>
+          </article>
+        `
+        )
+        .join("");
 
-                totalVisible += filteredItems.length;
-                if (filteredItems.length === 0) return '';
-
-                const rows = filteredItems.map((item, idx) => {
-                    const contactCell = item.phone
-                        ? `<a href="tel:${item.phone.replace(/\s+/g, '')}" class="font-bold text-navy hover:text-ochre-dark underline decoration-navy/25 underline-offset-4">${item.phone}</a>`
-                        : `<span class="text-xs font-medium text-slate-400">Not verified</span>`;
-
-                    return `
-                        <tr class="hover:bg-slate-50">
-                            <td class="py-3 px-5 text-xs font-semibold text-slate-400 w-12">${String(idx + 1).padStart(2, '0')}</td>
-                            <td class="py-3 px-5 font-semibold text-navy">${item.name}</td>
-                            <td class="py-3 px-5">${contactCell}</td>
-                        </tr>
-                    `;
-                }).join('');
-
-                return `
-                    <div class="bg-white rounded-3xl border border-slate-200 shadow-card overflow-hidden">
-                        <div class="px-5 py-3.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between">
-                            <h3 class="font-display font-extrabold text-base sm:text-lg text-navy">${section.heading}</h3>
-                            <span class="text-xs font-bold text-slate-600 bg-white px-2.5 py-1 rounded-full border border-slate-200">
-                                ${filteredItems.length}
-                            </span>
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-navy text-white text-xs uppercase tracking-wider">
-                                        <th class="py-2.5 px-5 font-semibold w-12">#</th>
-                                        <th class="py-2.5 px-5 font-semibold">Institution</th>
-                                        <th class="py-2.5 px-5 font-semibold">Telephone</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 text-sm">
-                                    ${rows}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            status.textContent = totalVisible === totalAll
-                ? `Showing all ${totalAll} institutions`
-                : `Showing ${totalVisible} of ${totalAll} institutions`;
-
-            if (totalVisible === 0) {
-                container.innerHTML = '';
-                emptyBox.classList.remove('hidden');
-                return;
-            }
-
-            emptyBox.classList.add('hidden');
-            container.innerHTML = html;
-        }
-
-        // =====================================================================
-        // 5. TOAST & CLIPBOARD HELPERS
-        // =====================================================================
-        function showToast(msg) {
-            const container = document.getElementById('toast-container');
-            if (!container) return;
-            const toast = document.createElement('div');
-            toast.className = 'pointer-events-auto bg-navy text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg border border-white/15';
-            toast.textContent = msg;
-            container.appendChild(toast);
-            setTimeout(() => toast.remove(), 2400);
-        }
-
-        function copyText(value, notice) {
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = value;
-                ta.setAttribute('readonly', '');
-                ta.style.position = 'fixed';
-                ta.style.left = '-9999px';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                showToast(`${notice}: ${value}`);
-            } catch (err) {
-                showToast('Copy not available in this browser context.');
-            }
-        }
-        window.copyText = copyText;
-
-        // =====================================================================
-        // 6. INITIALIZATION
-        // =====================================================================
-        document.addEventListener('DOMContentLoaded', () => {
-            document.querySelectorAll('.top-tab-btn').forEach(btn => {
-                btn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    switchTab(btn.getAttribute('data-tab'));
-                });
-            });
-
-            let startTab = 'home';
-            try {
-                const hashVal = (window.location.hash || '').replace('#', '');
-                if (TAB_IDS.includes(hashVal)) {
-                    startTab = hashVal;
-                }
-            } catch (err) {
-                startTab = 'home';
-            }
-            switchTab(startTab, true);
-
-            mountEmblems();
-            renderUnitsList();
-            renderOrderedDirectory();
-
-            const unitInput = document.getElementById('units-filter-input');
-            unitInput.addEventListener('input', (e) => {
-                unitFilterQuery = e.target.value;
-                renderUnitsList();
-            });
-            document.getElementById('reset-units-filter').addEventListener('click', () => {
-                unitFilterQuery = '';
-                unitInput.value = '';
-                renderUnitsList();
-            });
-
-            const dirInput = document.getElementById('directory-filter-input');
-            dirInput.addEventListener('input', (e) => {
-                directoryFilterQuery = e.target.value;
-                renderOrderedDirectory();
-            });
-            document.getElementById('reset-directory-filter').addEventListener('click', () => {
-                directoryFilterQuery = '';
-                dirInput.value = '';
-                renderOrderedDirectory();
-            });
-
-            const inquiryForm = document.getElementById('inquiry-form');
-            const confirmationBox = document.getElementById('inquiry-confirmation');
-            const emailClientBtn = document.getElementById('open-email-client-btn');
-
-            function buildMailtoUrl() {
-                const name = document.getElementById('inq-name').value.trim() || 'Sender';
-                const contact = document.getElementById('inq-phone-email').value.trim() || 'Not provided';
-                const subjectVal = document.getElementById('inq-subject').value.trim() || 'General Inquiry';
-                const messageVal = document.getElementById('inq-message').value.trim() || '';
-                const subject = encodeURIComponent(`${subjectVal} — ${name}`);
-                const body = encodeURIComponent(
-                    `To: Dr. S. Rajhkumar, Regional Director of Health Services – Polonnaruwa\n\n` +
-                    `Name: ${name}\nContact: ${contact}\n\n${messageVal}`
-                );
-                return `mailto:rdhspolonnaruwa@health.gov.lk?subject=${subject}&body=${body}`;
-            }
-
-            inquiryForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = document.getElementById('inq-name').value.trim();
-                const contact = document.getElementById('inq-phone-email').value.trim();
-                const msg = document.getElementById('inq-message').value.trim();
-                if (!name || !contact || !msg) {
-                    showToast('Please enter your Name, Phone/Email, and Message.');
-                    return;
-                }
-                confirmationBox.classList.remove('hidden');
-                showToast('Inquiry prepared.');
-            });
-
-            emailClientBtn.addEventListener('click', () => {
-                window.location.href = buildMailtoUrl();
-            });
+      grid.querySelectorAll("[data-inquire-unit]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const unitName = btn.dataset.inquireUnit;
+          const select = document.getElementById("targetUnit");
+          const option = Array.from(select.options).find(
+            (opt) => opt.value.toLowerCase() === unitName.toLowerCase()
+          );
+          if (option) select.value = option.value;
+          activateTab("contact");
+          showToast(`Selected "${unitName}" for inquiry`);
         });
-    </script>
+      });
+    }
+
+    document.querySelectorAll("#unitFilters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll("#unitFilters .filter-pill").forEach((p) => p.classList.remove("active"));
+        pill.classList.add("active");
+        activeUnitCat = pill.dataset.unitCat;
+        renderUnits();
+      });
+    });
+
+    document.getElementById("unitSearch").addEventListener("input", renderUnits);
+
+    function getCatPillClass(group) {
+      if (group === "BH") return "cat-pill cat-bh";
+      if (group === "DH") return "cat-pill cat-dh";
+      if (group === "PMCU") return "cat-pill cat-pmcu";
+      return "cat-pill cat-moh";
+    }
+
+    function setDirectoryFilter(cat) {
+      activeDirCat = cat;
+      document.querySelectorAll("#dirFilters .filter-pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.dirCat === cat);
+      });
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const query = document.getElementById("dirSearch").value.trim().toLowerCase();
+      const tbody = document.getElementById("directoryTbody");
+      const countLabel = document.getElementById("dirCountLabel");
+
+      const filtered = DIRECTORY_DATA.filter((row) => {
+        const matchesCat = activeDirCat === "all" || row.group === activeDirCat;
+        const matchesText =
+          !query ||
+          row.institution.toLowerCase().includes(query) ||
+          row.category.toLowerCase().includes(query) ||
+          row.contact.toLowerCase().includes(query) ||
+          String(row.no).includes(query);
+        return matchesCat && matchesText;
+      });
+
+      countLabel.textContent = `Showing ${filtered.length} of ${DIRECTORY_DATA.length} institutions`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding: 26px; color: var(--text-muted);">No matching institutions found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((row) => {
+          const isVerified = row.contact !== "Not verified";
+          const telHref = `tel:${row.contact.replace(/\s+/g, "")}`;
+          const contactDisplay = isVerified
+            ? `<span class="status-verified">${row.contact}</span>`
+            : `<span class="status-unverified">Not verified</span>`;
+          const actionsHtml = isVerified
+            ? `<div class="action-mini-group">
+                <a class="mini-btn" href="${telHref}">Call</a>
+                <button type="button" class="mini-btn copy-num-btn" data-num="${row.contact}">Copy</button>
+              </div>`
+            : `<span style="font-size: 0.78rem; color: var(--text-muted);">&mdash;</span>`;
+
+          return `
+            <tr>
+              <td><strong>${row.no}</strong></td>
+              <td><span class="${getCatPillClass(row.group)}">${row.category}</span></td>
+              <td><strong>${row.institution}</strong></td>
+              <td>${contactDisplay}</td>
+              <td>${actionsHtml}</td>
+            </tr>
+          `;
+        })
+        .join("");
+
+      tbody.querySelectorAll(".copy-num-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const num = btn.dataset.num;
+          navigator.clipboard?.writeText(num).catch(() => {});
+          showToast(`Copied ${num}`);
+        });
+      });
+    }
+
+    document.querySelectorAll("#dirFilters .filter-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        setDirectoryFilter(pill.dataset.dirCat);
+      });
+    });
+
+    document.getElementById("dirSearch").addEventListener("input", renderDirectory);
+
+    document.getElementById("copyContactBtn").addEventListener("click", () => {
+      const text = "Dr. S. Rajhkumar, Specialist in Medical Administration | Mobile: 0773500770 | Email: rdhspolonnaruwa@health.gov.lk";
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast("Contact details copied to clipboard");
+    });
+
+    document.getElementById("inquiryForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("senderName").value.trim();
+      const phone = document.getElementById("senderPhone").value.trim();
+      const unit = document.getElementById("targetUnit").value;
+      const msg = document.getElementById("messageBody").value.trim();
+
+      const subject = encodeURIComponent(`RDHS Polonnaruwa Inquiry - ${unit}`);
+      const body = encodeURIComponent(
+        `Name: ${name}
+Phone: ${phone || "Not provided"}
+Unit / Branch: ${unit}
+
+Message:
+${msg}`
+      );
+      const mailtoLink = `mailto:rdhspolonnaruwa@health.gov.lk?subject=${subject}&body=${body}`;
+
+      const feedback = document.getElementById("formFeedback");
+      feedback.classList.add("show");
+      feedback.innerHTML = `Prepared inquiry for <strong>rdhspolonnaruwa@health.gov.lk</strong>. If your mail app did not open automatically, <a href="${mailtoLink}" style="color: var(--navy); font-weight: 700;">click here to launch your email client</a>.`;
+      window.location.href = mailtoLink;
+    });
+
+    window.addEventListener("hashchange", () => {
+      const hashTab = window.location.hash.replace("#", "");
+      if (VALID_TABS.includes(hashTab)) {
+        activateTab(hashTab, false);
+      }
+    });
+
+    renderUnits();
+    renderDirectory();
+    const initialHash = window.location.hash.replace("#", "");
+    if (VALID_TABS.includes(initialHash)) {
+      activateTab(initialHash, false);
+    }
+  </script>
 </body>
 </html>
